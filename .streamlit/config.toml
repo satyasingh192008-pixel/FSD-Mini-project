@@ -17,3 +17,8 @@ backgroundColor = "#F1EFF7"
 secondaryBackgroundColor = "#FFFFFF"
 textColor = "#24212A"
 borderColor = "#DDD8E8"
+
+[server]
+address = "localhost"
+port = 8501
+headless = true

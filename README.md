@@ -22,8 +22,21 @@ Splitwise is a Streamlit dashboard for tracking shared expenses, managing group 
 
 ```text
 .
-|-- app.py          # Streamlit application and expense calculations
-|-- test_app.py     # Streamlit AppTest test cases
+|-- app.py                  # Streamlit entry point
+|-- backend/
+|   |-- __init__.py         # Backend exports
+|   |-- data.py             # Default members and expenses
+|   `-- services.py         # Balance and settlement calculations
+|-- frontend/
+|   |-- __init__.py
+|   |-- sidebar.py          # Member controls
+|   |-- expense_form.py     # Expense entry form
+|   |-- expense_table.py    # Recent expenses table
+|   `-- dashboard.py        # Dashboard layout and metrics
+|-- tests/
+|   |-- test_app.py         # Streamlit UI tests
+|   `-- test_services.py    # Backend unit tests
+|-- .streamlit/config.toml  # App theme
 |-- requirements.txt
 `-- README.md
 ```
@@ -80,10 +93,10 @@ Open the local URL shown in the terminal, usually `http://localhost:8501`.
 
 ## Running Tests
 
-The project uses Streamlit's `AppTest` testing framework.
+The project uses pytest with Streamlit's `AppTest` and direct backend unit tests.
 
 ```bash
-python -m pytest test_app.py
+python -m pytest tests
 ```
 
 ## How It Works
@@ -100,5 +113,5 @@ The settlement calculation converts positive balances and negative balances into
 ## Notes
 
 - Data is stored only in Streamlit session state and resets when the session is restarted.
-- The app currently identifies "Your balance" using the default member, Alex.
+- The primary balance metric uses the first group member.
 - A member who has paid at least one expense cannot be removed.
